@@ -6,6 +6,7 @@ public class ChangeCamera : MonoBehaviour
 {
     public GameObject target;
     private CameraContoller cam;
+    
     public CameraPosition position;
     void Awake()
     {

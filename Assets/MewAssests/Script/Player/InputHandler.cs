@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -13,12 +14,16 @@ public class InputHandler : MonoBehaviour
     private PlayerPick playerPick;
     private PlayerInteract playerInteract;
     private InputAction moveAction;
+    private InputAction pushAction;
     private InputAction runAction;
     private InputAction jumpAction;
     private InputAction interactAction;
     private InputAction crouchAction;
     private InputAction menuAction;
     public Transform crouchRayPosition;
+
+    public PushRay pushRay;
+    public ClimbRay climbRay;
     public float rayRange;
     public int objectLayer;
     public bool isCrouchHit;
@@ -32,6 +37,9 @@ public class InputHandler : MonoBehaviour
         playerPick = GetComponentInChildren<PlayerPick>();
         playerInteract = GetComponentInChildren<PlayerInteract>();
         objectLayer = LayerMask.GetMask("Object");
+
+        pushRay.GetLayer();
+        climbRay.GetLayer();
     }
 
     void Start()
@@ -44,6 +52,7 @@ public class InputHandler : MonoBehaviour
         interactAction = InputSystem.actions.FindAction("Interact");
         crouchAction = InputSystem.actions.FindAction("Crouch");
         menuAction = InputSystem.actions.FindAction("Menu");
+        pushAction = InputSystem.actions.FindAction("Push");
 
         gameManager = GameManager.GetInstace();
     }
@@ -54,6 +63,149 @@ public class InputHandler : MonoBehaviour
         Vector3 position1 = transform.position;
         position1.y += playerController.push.RayHeight;
         Debug.DrawRay(position1 , playerController.move.MoveDirection * playerController.climb.RayRange , Color.red);
+
+        //Push Ray
+        if (!climbRay.isActive)
+        {
+            if (!pushRay.isActive)
+            {
+                pushRay.PushRayDirection = playerController.move.MoveDirection;
+            }
+            pushRay.HitCount = 0;
+            
+            foreach(Transform origin in pushRay.PushRayOrigins)
+            {
+                if(Physics.Raycast(origin.position, pushRay.PushRayDirection, out RaycastHit pushHit, pushRay.PushRayRange, pushRay.PushLayer))
+                {
+                    pushRay.HitCount ++;
+                    Debug.DrawRay(origin.position, pushRay.PushRayDirection * pushRay.PushRayRange, Color.green);
+
+                    playerController.push.IsHold = pushAction.IsPressed();
+                    pushRay.CurrentInteractable = pushHit.collider.gameObject.GetComponent<IInteractable>();
+
+                    if (pushAction.IsPressed() && pushRay.CurrentInteractable != null)
+                    {
+                        pushRay.isActive = true;
+                        if(Physics.Raycast(origin.position, pushRay.PushRayDirection, out RaycastHit objectHit, pushRay.PushRayRange, pushRay.ObjectLayer))
+                        {
+                            Vector3 pushDirection = -objectHit.normal;
+                            pushDirection.y = 0f;
+
+                            float directionX = Mathf.Abs(pushDirection.x);
+                            float directionZ = Mathf.Abs(pushDirection.z);
+
+                            if (directionX > directionZ)
+                            {
+                                pushDirection = new Vector3(Mathf.Sign(pushDirection.x), 0, 0);
+                            }
+                            else
+                            {
+                                pushDirection = new Vector3(0, 0, Mathf.Sign(pushDirection.z));
+                            }
+                            
+                            playerController.move.MoveDirection = pushDirection;
+                            playerController.push.PushDirection = pushDirection;
+                            pushRay.PushRayDirection = pushDirection;
+
+                            transform.rotation = Quaternion.LookRotation(pushDirection);
+                        }
+                        pushRay.OnInteract(gameObject);
+                    }
+                    else if(!pushAction.IsPressed() && pushRay.isActive)
+                    {
+                        pushRay.isActive = false;
+                        pushRay.OnInteract(gameObject);
+                    }
+                }
+                else
+                {
+                    Debug.DrawRay(origin.position, pushRay.PushRayDirection * pushRay.PushRayRange, Color.yellow);
+                }
+            }
+            if(pushRay.HitCount < 1 && pushRay.isActive)
+            {
+                pushRay.isActive = false;
+                if(pushRay.CurrentInteractable != null)
+                {
+                    playerController.push.IsHold = false;
+                    pushRay.OnInteract(gameObject);
+                }
+
+                pushRay.CurrentInteractable = null;
+            }
+        }
+
+        // climb Ray
+        if (!pushRay.isActive)
+        {
+            if (!climbRay.isActive)
+            {
+                climbRay.ClimbRayDirection = playerController.move.MoveDirection;
+            }
+            climbRay.HitCount = 0;
+            climbRay.ClimbCount = 0;
+            foreach(Transform origin in climbRay.ClimbRayOrigins)
+            {
+                if(Physics.Raycast(origin.position, climbRay.ClimbRayDirection, out RaycastHit climbHit, climbRay.ClimbRayRange, climbRay.ClimbLayer))
+                {
+                    climbRay.HitCount ++;
+                    Debug.DrawRay(origin.position, climbRay.ClimbRayDirection * climbRay.ClimbRayRange, Color.blue);
+
+                    climbRay.CurrentInteractable = climbHit.collider.gameObject.GetComponent<IInteractable>();
+
+                    if (interactAction.triggered && climbRay.CurrentInteractable != null)
+                    {
+                        climbRay.ClimbCount ++;
+                        if(climbRay.ClimbCount == 1)
+                        {
+                            climbRay.isActive = !climbRay.isActive;
+                            playerController.climb.IsHold = climbRay.isActive;
+
+                            if(Physics.Raycast(origin.position, climbRay.ClimbRayDirection, out RaycastHit objectHit, climbRay.ClimbRayRange, climbRay.ObjectLayer))
+                            {
+                                Vector3 climbDirection = -objectHit.normal;
+                                climbDirection.y = 0f;
+
+                                float directionX = Mathf.Abs(climbDirection.x);
+                                float directionZ = Mathf.Abs(climbDirection.z);
+
+                                if (directionX > directionZ)
+                                {
+                                    climbDirection = new Vector3(Mathf.Sign(climbDirection.x), 0, 0);
+                                }
+                                else
+                                {
+                                    climbDirection = new Vector3(0, 0, Mathf.Sign(climbDirection.z));
+                                }
+                                
+                                playerController.move.MoveDirection = climbDirection;
+                                playerController.climb.WallDirection = climbDirection;
+                                climbRay.ClimbRayDirection = climbDirection;
+
+                                transform.rotation = Quaternion.LookRotation(climbDirection);
+                            }
+                            climbRay.OnInteract(gameObject);
+                        }
+                    }
+                }
+                else
+                {
+                    Debug.DrawRay(origin.position, climbRay.ClimbRayDirection * climbRay.ClimbRayRange, Color.red);
+                }
+            }
+            if((climbRay.HitCount < 1 && climbRay.isActive) || playerController.move.CanJump)
+            {
+                climbRay.isActive = false;
+                if(climbRay.CurrentInteractable != null)
+                {
+                    playerController.climb.IsHold = false;
+                    climbRay.OnInteract(gameObject);
+                }
+
+                climbRay.CurrentInteractable = null;
+            }
+        }
+
 
         if (playerController.push.IsPull)
         {
@@ -72,7 +224,7 @@ public class InputHandler : MonoBehaviour
             playerController.move.IsRunning = false;
         }
 
-        if (jumpAction.triggered && playerController.move.IsGrounded)
+        if (jumpAction.triggered && playerController.move.IsGrounded && !playerController.push.IsHold)
         {
             if(playerController.move.IsSliding) playerController.move.IsSliding = false;
             
@@ -84,83 +236,79 @@ public class InputHandler : MonoBehaviour
             }
         }
 
-        if (interactAction.triggered && playerPush.currentInteractable != null && playerClimb.currentInteractable == null && playerPick.currentInteractable == null && !playerController.move.IsJumping && !playerPush.target.pull.IsEndPull && !playerController.move.IsJumping && playerPush.target.canPush)
-        {
-            playerController.push.IsHold = !playerController.push.IsHold;
-            if (playerController.push.IsHold == true)
-            {
-                Vector3 position = transform.position;
-                position.y += playerController.push.RayHeight;
+        // playerController.push.IsHold = pushAction.IsPressed();
+        // if ( pushAction.IsPressed() && playerPush.currentInteractable != null && playerClimb.currentInteractable == null && playerPick.currentInteractable == null && !playerController.move.IsJumping && !playerPush.target.pull.IsEndPull && !playerController.move.IsJumping && playerPush.target.canPush)
+        // {
+        //     Vector3 position = transform.position;
+        //     position.y += playerController.push.RayHeight;
 
-                Debug.DrawRay(position , playerController.move.MoveDirection * playerController.push.RayRange , Color.red);
-                if (Physics.Raycast(position, playerController.move.MoveDirection, out RaycastHit hit, playerController.push.RayRange, objectLayer) && playerController.push.IsHold)
-                {
-                    Vector3 pushDirection = -hit.normal;
-                    pushDirection.y = 0f;
+        //     Debug.DrawRay(position , playerController.move.MoveDirection * playerController.push.RayRange , Color.red);
+        //     if (Physics.Raycast(position, playerController.move.MoveDirection, out RaycastHit hit, playerController.push.RayRange, objectLayer) && playerController.push.IsHold)
+        //     {
+        //         Vector3 pushDirection = -hit.normal;
+        //         pushDirection.y = 0f;
 
-                    float directionX = Mathf.Abs(pushDirection.x);
-                    float directionZ = Mathf.Abs(pushDirection.z);
+        //         float directionX = Mathf.Abs(pushDirection.x);
+        //         float directionZ = Mathf.Abs(pushDirection.z);
 
-                    if (directionX > directionZ)
-                    {
-                        pushDirection = new Vector3(Mathf.Sign(pushDirection.x), 0, 0);
-                    }
-                    else
-                    {
-                        pushDirection = new Vector3(0, 0, Mathf.Sign(pushDirection.z));
-                    }
+        //         if (directionX > directionZ)
+        //         {
+        //             pushDirection = new Vector3(Mathf.Sign(pushDirection.x), 0, 0);
+        //         }
+        //         else
+        //         {
+        //             pushDirection = new Vector3(0, 0, Mathf.Sign(pushDirection.z));
+        //         }
 
-                    playerController.move.MoveDirection = pushDirection;
-                    playerController.push.PushDirection = pushDirection;
+        //         playerController.move.MoveDirection = pushDirection;
+        //         playerController.push.PushDirection = pushDirection;
 
-                    transform.rotation = Quaternion.LookRotation(pushDirection);
+        //         transform.rotation = Quaternion.LookRotation(pushDirection);
+        //     }
+        //     playerPush.OnInteract();
+        // }
 
+        // if(interactAction.triggered && playerClimb.currentInteractable != null && playerClimb.climbTarget.canClimb && playerPush.currentInteractable == null && playerPick.currentInteractable == null && !playerController.move.IsGrounded)
+        // {
+        //     playerController.climb.IsHold = !playerController.climb.IsHold;
+        //     playerController.ResetVelocity();
+
+        //     if (playerController.climb.IsHold == true)
+        //     {
+        //         playerController.move.IsGrounded = true;
+        //         playerController.move.IsJumping = false;
+        //         playerController.move.CanJump = true;
+        //         playerController.move.IsWalljump = false;
+
+        //         Vector3 position = transform.position;
+        //         position.y += playerController.climb.RayHeight;
+
+        //         Debug.DrawRay(position , playerController.move.MoveDirection * playerController.climb.RayRange , Color.red);
+        //         if (Physics.Raycast(position, playerController.move.MoveDirection, out RaycastHit hit, playerController.climb.RayRange, objectLayer) && playerController.climb.IsHold)
+        //         {
+        //             Vector3 wallDirection = -hit.normal;
+        //             wallDirection.y = 0f;
+
+        //             float directionX = Mathf.Abs(wallDirection.x);
+        //             float directionZ = Mathf.Abs(wallDirection.z);
+
+        //             if (directionX > directionZ)
+        //             {
+        //                 wallDirection = new Vector3(Mathf.Sign(wallDirection.x), 0, 0);
+        //             }
+        //             else
+        //             {
+        //                 wallDirection = new Vector3(0, 0, Mathf.Sign(wallDirection.z));
+        //             }
                     
-                }
-            }
-            playerPush.OnInteract();
-        }
-        else if(interactAction.triggered && playerClimb.currentInteractable != null && playerClimb.climbTarget.canClimb && playerPush.currentInteractable == null && playerPick.currentInteractable == null && !playerController.move.IsGrounded)
-        {
-            playerController.climb.IsHold = !playerController.climb.IsHold;
-            playerController.ResetVelocity();
+        //             playerController.move.MoveDirection = wallDirection;
+        //             playerController.climb.WallDirection = wallDirection;
 
-            if (playerController.climb.IsHold == true)
-            {
-                playerController.move.IsGrounded = true;
-                playerController.move.IsJumping = false;
-                playerController.move.CanJump = true;
-                playerController.move.IsWalljump = false;
-
-                Vector3 position = transform.position;
-                position.y += playerController.climb.RayHeight;
-
-                Debug.DrawRay(position , playerController.move.MoveDirection * playerController.climb.RayRange , Color.red);
-                if (Physics.Raycast(position, playerController.move.MoveDirection, out RaycastHit hit, playerController.climb.RayRange, objectLayer) && playerController.climb.IsHold)
-                {
-                    Vector3 wallDirection = -hit.normal;
-                    wallDirection.y = 0f;
-
-                    float directionX = Mathf.Abs(wallDirection.x);
-                    float directionZ = Mathf.Abs(wallDirection.z);
-
-                    if (directionX > directionZ)
-                    {
-                        wallDirection = new Vector3(Mathf.Sign(wallDirection.x), 0, 0);
-                    }
-                    else
-                    {
-                        wallDirection = new Vector3(0, 0, Mathf.Sign(wallDirection.z));
-                    }
-                    
-                    playerController.move.MoveDirection = wallDirection;
-                    playerController.climb.WallDirection = wallDirection;
-
-                    transform.rotation = Quaternion.LookRotation(wallDirection);
-                }
-            }
-            playerClimb.OnInteract();
-        }
+        //             transform.rotation = Quaternion.LookRotation(wallDirection);
+        //         }
+        //     }
+        //     playerClimb.OnInteract();
+        // }
         
         if (interactAction.triggered && playerPick.currentInteractable != null && CheckAction())
         {

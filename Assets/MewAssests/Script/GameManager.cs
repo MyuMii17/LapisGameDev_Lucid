@@ -41,7 +41,7 @@ public class GameManager : MonoBehaviour
         else Destroy(gameObject);
         //if(Instance != null) DontDestroyOnLoad(gameObject);
 
-        fogParticle = fog.GetComponent<ParticleSystem>();
+        if(fogParticle != null)fogParticle = fog.GetComponent<ParticleSystem>();
     }
     void Update()
     {

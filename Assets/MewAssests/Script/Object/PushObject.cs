@@ -11,6 +11,7 @@ public class PushObject : InteractionObject
     public PullObject pull;
     private Animator animator;
     public Animator targetAnimator;
+    public float pushPower;
     public bool isTrigger;
     public bool hasTriggerAnim;
     public string animationTriggerName;
@@ -103,14 +104,24 @@ public class PushObject : InteractionObject
     }
     void FixedUpdate()
     {
-        if(playerPush == null || !canPush || pull.CanPullOnly) return;
+        if(!canPush || pull.CanPullOnly) return;
 
-        if(playerPush.isInteract == true && isGrounded)
+        if(getInteract && isGrounded)
         {
             // rb.constraints = RigidbodyConstraints.FreezePositionY | RigidbodyConstraints.FreezeRotation;
             Vector3 direction = playerController.move.MoveDirection;
             direction.y = 0;
-            rb.linearVelocity = playerController.move.IsWalking? (direction * (playerController.move.MovePower + 0.25f)) : Vector3.zero;
+            float totalPower = 0;
+            if(direction != playerController.push.PushDirection)
+            {
+                totalPower = pushPower * 5;
+            }
+            else
+            {
+                totalPower = pushPower;
+            }
+            rb.linearVelocity = playerController.move.IsWalking? direction * totalPower : Vector3.zero;
+
             if (isAtLimit)
             {
                 playerController.push.IsAtLimit = true;
@@ -145,17 +156,16 @@ public class PushObject : InteractionObject
                 }
             }
         }
-        else if(!isGrounded || (playerPush.isInteract == false && !isReset))
+        else if(!isGrounded || (!getInteract && !isReset))
         {
-            if(transform.position == startTranform)
+            rb.linearVelocity = Vector3.zero;
+
+            if(transform.position == startTranform && climbObject != null)
             {
                 climbObject.canClimb = false;
             }
 
-            // rb.constraints = RigidbodyConstraints.FreezeRotation;
             playerController.move.MoveDirection = playerController.push.PushDirection;
-            playerPush.isInteract = false;
-            playerController.push.IsHold = false;
             playerController.move.CanMove = true;
             playerController.push.IsAtLimit = false;
             playerController.push.IsInvert = false;
@@ -166,26 +176,42 @@ public class PushObject : InteractionObject
                 sound.sources[0].Stop();
             }
 
-            rb.linearVelocity = Vector3.zero;
             rb.mass = maxMass;
             isReset = true;
-
-            playerPush = null;
-            playerController = null;
         }
     }
     public override void GetInteract(GameObject interactor)
     {
-        if(!isGrounded) return;
+        // if(!isGrounded) return;
 
+        // player = interactor;
+        // playerController = interactor.GetComponentInChildren<PlayerController>();
+        // playerPush = interactor.GetComponentInChildren<PlayerPush>();
+        // getInteract = playerController.push.IsHold;
+
+        // playerPush.isInteract = getInteract;
+        // playerController.push.IsInvert = isInvert;
+        // isReset = false;
+
+        // if (isInvert)
+        // {
+        //     Vector3 current = playerController.push.PushDirection;
+        //     current = new Vector3(current.z, current.y, current.x);
+        //     playerController.push.PushDirection = current;
+        // }
+
+        // if(getInteract == false || pull.CanPullOnly) return;
+        // rb.mass = minMass;
+        if(!isGrounded) return;
+        rb.linearVelocity = Vector3.zero;
         player = interactor;
         playerController = interactor.GetComponentInChildren<PlayerController>();
-        playerPush = interactor.GetComponentInChildren<PlayerPush>();
+        
         getInteract = playerController.push.IsHold;
-
-        playerPush.isInteract = getInteract;
         playerController.push.IsInvert = isInvert;
         isReset = false;
+
+        playerController.move.MoveDirection = playerController.climb.WallDirection;
 
         if (isInvert)
         {
@@ -196,6 +222,7 @@ public class PushObject : InteractionObject
 
         if(getInteract == false || pull.CanPullOnly) return;
         rb.mass = minMass;
+
     }
 
     void OnTriggerEnter(Collider other)

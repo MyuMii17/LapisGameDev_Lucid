@@ -8,7 +8,7 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(Rigidbody))]
 public class PlayerController : Controller
 {
-    private Rigidbody rb;
+    public Rigidbody rb{get; set;}
     public SoundController sound;
     private bool isWalkPlay;
     private bool isRunPlay;
@@ -163,13 +163,14 @@ public class PlayerController : Controller
 
             rb.linearVelocity = new Vector3(0, rb.linearVelocity.y, 0);
         }
-        if (!move.IsGrounded)
+        if (!move.IsGrounded || climb.IsHold)
         {
             isWalkPlay = false;
             sound.sources[0].Stop();
         }
         if (!move.IsJumping && !move.IsGrounded && move.CanJump && !push.IsHold)
         {
+            move.IsGrounded = true;
             move.CanJump = false;
             move.IsJumping = true;
             rb.linearVelocity = Vector3.zero;
@@ -186,6 +187,7 @@ public class PlayerController : Controller
             if(push.PushDirection.x == 1 || push.PushDirection.x == -1)
             {
                 move.MoveDirection.z = 0;
+                move.MoveDirection.x = Mathf.Sign(move.MoveDirection.x);
                 if (push.IsPull)
                 {
                     if (move.MoveDirection.x != push.PushDirection.x && move.MoveDirection.x != 0)
@@ -215,6 +217,7 @@ public class PlayerController : Controller
             else if (push.PushDirection.z == 1 || push.PushDirection.z == -1)
             {
                 move.MoveDirection.x = 0;
+                move.MoveDirection.z = Mathf.Sign(move.MoveDirection.z);
                 if (push.IsPull)
                 {
                     if (move.MoveDirection.z != push.PushDirection.z && move.MoveDirection.z != 0)

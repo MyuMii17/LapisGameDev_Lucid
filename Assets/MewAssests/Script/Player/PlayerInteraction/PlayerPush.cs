@@ -42,7 +42,6 @@ public class PlayerPush : PlayerInteraction
 
     public override void OnInteract()
     {
-        playerController.ResetVelocity();
         currentInteractable.GetInteract(player);
     }
 }

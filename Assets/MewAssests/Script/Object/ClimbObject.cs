@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -23,26 +24,24 @@ public class ClimbObject : InteractionObject
         canClimb = true;
         if (hasAnimation)
         {
-            animator = parent.GetComponent<Animator>();
+            animator = parent.GetComponentInParent<Animator>();
         }
     }
 
     void Update()
     {
-        if(playerClimb == null || !canClimb) return;
+        if(!canClimb || !getInteract) return;
 
-        if(playerClimb.isInteract == true && !playerController.move.IsJumping)
+        if(getInteract && !playerController.move.IsJumping)
         {
             if (hasAnimation)
             {
                 player.transform.position = new Vector3(transform.position.x - rangeX, transform.position.y - rangeY, transform.position.z - rangeZ);
-
                 if (!isStartAnimation)
                 {
                     isStartAnimation = true;
-                    StartCoroutine(OnPlayAnimation());
+                    StartCoroutine(OnAnimation());
                 }
-                return;
             }
             if (!isUp)
             {
@@ -62,44 +61,39 @@ public class ClimbObject : InteractionObject
                     return;
                 }
             }
+            playerController.move.IsGrounded = playerController.move.CanJump? false : true;
         }
-        else if(playerClimb.isInteract == false || playerController.move.IsJumping)
+        else if(!getInteract || playerController.move.IsJumping)
         {
             playerController.move.MoveDirection = playerController.climb.WallDirection;
-            playerClimb.isInteract = false;
             playerController.climb.IsHold = false;
             playerController.climb.IsUp = false;
+            playerController.move.IsGrounded = false;
             playerRb.useGravity = true;
 
             isReadyUp = false;
             isSetPosition = false;
-            player = null;
-            playerClimb = null;
-            playerController = null;
-            playerRb = null;
         }
     }
-    IEnumerator OnPlayAnimation()
+    IEnumerator OnAnimation()
     {
         animator.SetTrigger("Start");
-
-        yield return new WaitUntil(() => animator.GetCurrentAnimatorStateInfo(0).IsName(animationName));
-
-        yield return new WaitUntil(() => animator.GetCurrentAnimatorStateInfo(0).normalizedTime >= 1f);
-
-        animator.enabled = false;
-
+        yield return null;
     }
     public override void GetInteract(GameObject interactor)
     {
         player = interactor;
         playerController = interactor.GetComponentInChildren<PlayerController>();
-        playerClimb = interactor.GetComponentInChildren<PlayerClimb>();
         playerRb = interactor.GetComponent<Rigidbody>();
-
+        
         getInteract = playerController.climb.IsHold;
-        playerClimb.isInteract = getInteract;
         playerRb.useGravity = !getInteract;
         playerController.climb.IsUp = isUp;
+
+        if (getInteract)
+        {
+            playerController.move.IsJumping = false;
+            playerController.move.IsWalljump = false;
+        }
     }
 }

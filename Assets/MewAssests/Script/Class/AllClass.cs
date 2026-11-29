@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using JetBrains.Annotations;
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.TextCore;
 
@@ -11,6 +13,64 @@ public class CameraPosition
     public float Smooth;
     public bool CanMove;
     public Transform NextPosition;
+}
+
+[Serializable]
+public class CameraComponent
+{
+    public CinemachineCamera Camera;
+    public CinemachineConfiner3D CameraRange;
+    public CinemachineOrbitalFollow CameraFollow;
+    public CinemachineRotationComposer CameraRotation;
+    public ClampCameraRotation ClampRotation;
+    public CinemachineBasicMultiChannelPerlin CameraNoise;
+}
+[Serializable]
+public class PushRay
+{
+    public IInteractable CurrentInteractable;
+    public int HitCount;
+    public int PushCount;
+    public int PushLayer;
+    public bool isActive;
+    public int ObjectLayer;
+    public float PushRayRange;
+    public Vector3 PushRayDirection;
+    public List<Transform> PushRayOrigins;
+    public void GetLayer()
+    {
+        PushLayer = LayerMask.GetMask("Push");
+        ObjectLayer = LayerMask.GetMask("Object");
+    }
+
+    public void OnInteract(GameObject player)
+    {
+        CurrentInteractable.GetInteract(player);
+    }
+}
+
+[Serializable]
+public class ClimbRay
+{
+    public IInteractable CurrentInteractable;
+    public int HitCount;
+    public int ClimbCount;
+    public int ClimbLayer;
+    public bool isActive;
+    public int ObjectLayer;
+    public float ClimbRayRange;
+    public Vector3 ClimbRayDirection;
+    public List<Transform> ClimbRayOrigins;
+    public void GetLayer()
+    {
+        ClimbLayer = LayerMask.GetMask("Climb");
+        ObjectLayer = LayerMask.GetMask("Object");
+    }
+
+    public void OnInteract(GameObject player)
+    {
+        CurrentInteractable.GetInteract(player);
+    }
 }
 
 [Serializable]
