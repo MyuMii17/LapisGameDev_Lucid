@@ -20,13 +20,13 @@ MonoBehaviour:
     dialogueText: Urg....
     choices: []
     nextNodeId: 1
-  - clip: {fileID: 8300000, guid: 189d758246f08a44488e4af56abdbd5a, type: 3}
+  - clip: {fileID: 8300000, guid: 41ae113fa659e404f8103261c063c14e, type: 3}
     nodeId: 1
     speakerName: Nine
     dialogueText: Huh? Anyone there?
     choices: []
     nextNodeId: 2
-  - clip: {fileID: 8300000, guid: 9b0a0f985fcbd25438f7710634396e3c, type: 3}
+  - clip: {fileID: 8300000, guid: 85480b8824d30bf47b9f4238fa79c53a, type: 3}
     nodeId: 2
     speakerName: Nine
     dialogueText: Are you alright?
@@ -82,7 +82,7 @@ MonoBehaviour:
       Now I can''t move.'
     choices: []
     nextNodeId: 8
-  - clip: {fileID: 0}
+  - clip: {fileID: 8300000, guid: f2d4f4ae598f4464291f9f54654dddf0, type: 3}
     nodeId: 8
     speakerName: Nine
     dialogueText: So, what were you doing up there in such a high place?
@@ -108,7 +108,7 @@ MonoBehaviour:
     dialogueText: Listen, before I fell down I saw something up there, you might want to check it out.
     choices: []
     nextNodeId: 11
-  - clip: {fileID: 0}
+  - clip: {fileID: 8300000, guid: e8ee27afa290b034fa08ec77595663e0, type: 3}
     nodeId: 11
     speakerName: Nine
     dialogueText: Sure.
