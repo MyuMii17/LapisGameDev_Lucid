@@ -22,12 +22,9 @@ public class GameManager : MonoBehaviour
     private Coroutine checkpointCoroutine;
     public GameObject checkpointButton;
     public bool isShowButton;
-    public GameObject fog;
     public CheckpointController checkpointController;
     public PlayableDirector fade;
     public PlayableDirector fadeIn;
-    public List<Animator> animators = new List<Animator>();
-    public string animationTriggerName;
     private static GameManager Instance = null;
     public static GameManager GetInstace()
     {
