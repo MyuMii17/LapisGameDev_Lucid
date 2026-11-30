@@ -12,6 +12,7 @@ public class PushObject : InteractionObject
     private Animator animator;
     public Animator targetAnimator;
     public float pushPower;
+    public float pushModifier;
     public bool isTrigger;
     public bool hasTriggerAnim;
     public string animationTriggerName;
@@ -52,15 +53,15 @@ public class PushObject : InteractionObject
 
     void Update()
     {
-        if(playerPush == null || !canPush || !pull.CanPullOnly || pull.IsEndPull) return;
+        if(!canPush || !pull.CanPullOnly || pull.IsEndPull) return;
 
-        if(playerPush.isInteract == true && isGrounded && pull.CanPullOnly && playerController.push.PullTime < pull.PullInterval)
+        if(getInteract && isGrounded && pull.CanPullOnly && playerController.push.PullTime < pull.PullInterval)
         {
             playerController.move.CanMove = false;
             playerController.push.IsPull = true;
             playerController.push.PullInterval = pull.PullInterval;
         }
-        else if(!isGrounded || playerPush.isInteract == false || playerController.push.PullTime >= pull.PullInterval)
+        else if((!isGrounded || !getInteract || playerController.push.PullTime >= pull.PullInterval) && !isReset)
         {
             if(playerController.push.PullTime >= pull.PullInterval)
             {
@@ -93,13 +94,12 @@ public class PushObject : InteractionObject
             playerController.push.PullTime = 0;
             
             getInteract = false;
-            playerPush.isInteract = false;
             playerController.push.IsHold = false;
             playerController.move.CanMove = true;
             playerController.push.IsPull = false; 
 
-            playerPush = null;
-            playerController = null;
+            isReset = true;
+
         }
     }
     void FixedUpdate()
@@ -114,7 +114,7 @@ public class PushObject : InteractionObject
             float totalPower = 0;
             if(direction != playerController.push.PushDirection)
             {
-                totalPower = pushPower * 5;
+                totalPower = pushPower * pushModifier;
             }
             else
             {

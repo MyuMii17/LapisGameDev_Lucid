@@ -60,9 +60,9 @@ public class InputHandler : MonoBehaviour
     void Update()
     {
         if(gameManager.isOnCheckpoint || gameManager.isGameOver) return;
-        Vector3 position1 = transform.position;
-        position1.y += playerController.push.RayHeight;
-        Debug.DrawRay(position1 , playerController.move.MoveDirection * playerController.climb.RayRange , Color.red);
+        // Vector3 position1 = transform.position;
+        // position1.y += playerController.push.RayHeight;
+        // Debug.DrawRay(position1 , playerController.move.MoveDirection * playerController.climb.RayRange , Color.red);
 
         //Push Ray
         if (!climbRay.isActive)
