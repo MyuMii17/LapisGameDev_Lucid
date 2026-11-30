@@ -190,7 +190,7 @@ RectTransform:
   m_GameObject: {fileID: 23007920}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.2, y: 4.48, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 215922617}
@@ -198,7 +198,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -640, y: 180}
+  m_AnchoredPosition: {x: -608.6, y: 258.8}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &23007922
@@ -214,14 +214,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.7264151, g: 0.5997316, b: 0.46942863, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 3964391919837575701, guid: ceb0909437a79d74f8617cc9b78b692d, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2199,16 +2199,16 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 215922616}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.83333325, y: 0.2232143, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 23007921}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: -0.000061035156, y: -17.58928}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &215922618
@@ -4321,6 +4321,8 @@ MonoBehaviour:
     CanResetPull: 0
     PullInterval: 2
   targetAnimator: {fileID: 0}
+  pushPower: 0
+  pushModifier: 0
   isTrigger: 0
   hasTriggerAnim: 0
   animationTriggerName: 
@@ -4667,14 +4669,14 @@ RectTransform:
   m_GameObject: {fileID: 421274850}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1, y: 0.51020414, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2032385885}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: -0.19995117, y: 0.051015854}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &421274852
@@ -4708,8 +4710,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4281479730
-  m_fontColor: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -4726,8 +4728,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24
-  m_fontSizeBase: 24
+  m_fontSize: 32
+  m_fontSizeBase: 32
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -7412,6 +7414,8 @@ MonoBehaviour:
     CanResetPull: 1
     PullInterval: 2
   targetAnimator: {fileID: 5092708246212524741}
+  pushPower: 0
+  pushModifier: 0
   isTrigger: 0
   hasTriggerAnim: 1
   animationTriggerName: Start
@@ -11306,8 +11310,7 @@ MonoBehaviour:
   checkpointButton: {fileID: 1623775226}
   isShowButton: 0
   fog: {fileID: 852359321}
-  cameraCheckpoint: {fileID: 0}
-  fogScene: {fileID: 1007999896}
+  checkpointController: {fileID: 0}
   fade: {fileID: 352575362}
   fadeIn: {fileID: 1249410939}
   animators:
@@ -12466,6 +12469,8 @@ MonoBehaviour:
     CanResetPull: 0
     PullInterval: 0
   targetAnimator: {fileID: 0}
+  pushPower: 0
+  pushModifier: 0
   isTrigger: 0
   hasTriggerAnim: 0
   animationTriggerName: 
@@ -13069,6 +13074,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CameraCheckpoint
   player: {fileID: 0}
   playerPosition: {x: 0, y: 0, z: 0}
+  scenes: []
+  objects: []
+  particles: []
+  animators: []
 --- !u!65 &1050095217
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -16610,7 +16619,7 @@ RectTransform:
   m_GameObject: {fileID: 1205481402}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1, y: 1.9599999, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1403401034}
@@ -16618,7 +16627,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 660, y: 170}
+  m_AnchoredPosition: {x: 608.6, y: 179.90001}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1205481404
@@ -16685,8 +16694,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: 643079828, guid: a32acd7308b6cc04193eb55894be6d2f, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -17754,7 +17763,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: -1948187537, guid: a32acd7308b6cc04193eb55894be6d2f, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -19470,14 +19479,14 @@ RectTransform:
   m_GameObject: {fileID: 1403401033}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1, y: 0.51020414, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1205481403}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: -0.19995117, y: 0.051015854}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1403401035
@@ -19509,8 +19518,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4281479730
-  m_fontColor: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -19527,8 +19536,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24
-  m_fontSizeBase: 24
+  m_fontSize: 32
+  m_fontSizeBase: 32
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -21064,6 +21073,8 @@ MonoBehaviour:
     CanResetPull: 0
     PullInterval: 0
   targetAnimator: {fileID: 0}
+  pushPower: 0
+  pushModifier: 0
   isTrigger: 0
   hasTriggerAnim: 0
   animationTriggerName: 
@@ -29531,6 +29542,8 @@ MonoBehaviour:
     CanResetPull: 0
     PullInterval: 0
   targetAnimator: {fileID: 0}
+  pushPower: 0
+  pushModifier: 0
   isTrigger: 0
   hasTriggerAnim: 0
   animationTriggerName: 
@@ -30621,6 +30634,8 @@ MonoBehaviour:
     CanResetPull: 0
     PullInterval: 0
   targetAnimator: {fileID: 0}
+  pushPower: 0
+  pushModifier: 0
   isTrigger: 0
   hasTriggerAnim: 0
   animationTriggerName: 
@@ -30866,6 +30881,8 @@ MonoBehaviour:
     CanResetPull: 0
     PullInterval: 0
   targetAnimator: {fileID: 0}
+  pushPower: 0
+  pushModifier: 0
   isTrigger: 0
   hasTriggerAnim: 0
   animationTriggerName: 
@@ -31246,6 +31263,8 @@ MonoBehaviour:
     CanResetPull: 0
     PullInterval: 0
   targetAnimator: {fileID: 0}
+  pushPower: 0
+  pushModifier: 0
   isTrigger: 0
   hasTriggerAnim: 0
   animationTriggerName: 
@@ -31879,7 +31898,7 @@ RectTransform:
   m_GameObject: {fileID: 2032385884}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1, y: 1.9599999, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 421274851}
@@ -31887,7 +31906,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 660, y: 170}
+  m_AnchoredPosition: {x: 608.6, y: 179.90001}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2032385886
@@ -31954,8 +31973,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: 2353571312451627304, guid: a32acd7308b6cc04193eb55894be6d2f, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
