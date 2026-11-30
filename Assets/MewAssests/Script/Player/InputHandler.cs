@@ -355,6 +355,7 @@ public class InputHandler : MonoBehaviour
         if(playerController.move.MoveDirection != playerController.push.PushDirection && playerController.move.IsWalking)
         {
             playerController.push.PullTime += Time.deltaTime;
+            return;
         }
         else if(!playerController.move.IsWalking || playerController.move.MoveDirection == playerController.push.PushDirection || playerController.push.PullTime < playerController.push.PullInterval)
         {
