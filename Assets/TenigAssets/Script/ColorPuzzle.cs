@@ -42,6 +42,7 @@ public class ColorPuzzle : InteractObject
 
     protected override IEnumerator OnInteract()
     {
+        if(unlocked) yield break;
         inputHandler = playerController.gameObject.GetComponent<InputHandler>();
         passwordUi.gameObject.SetActive(true);
         playerController.ResetVelocity();
@@ -68,7 +69,7 @@ public class ColorPuzzle : InteractObject
             playerController.enabled = true;
             inputHandler.enabled = true;
             passwordUi.gameObject.SetActive(false);
-            gameObject.SetActive(false);
+            //gameObject.SetActive(false);
             textMesh.gameObject.SetActive(true);
 
             textMesh.text = "Correct";

@@ -197,6 +197,7 @@ public class InputHandler : MonoBehaviour
             if((climbRay.HitCount < 1 && climbRay.IsActive) || playerController.move.CanJump)
             {
                 climbRay.IsActive = false;
+                playerController.climb.IsUp = false;
                 if(climbRay.CurrentInteractable != null)
                 {
                     playerController.climb.IsHold = false;

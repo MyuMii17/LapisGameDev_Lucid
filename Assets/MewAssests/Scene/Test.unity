@@ -3631,7 +3631,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -12249,7 +12249,7 @@ Transform:
   m_GameObject: {fileID: 975155751}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1.2386436, y: 0.7163162, z: -10.925701}
+  m_LocalPosition: {x: -1.2386436, y: 0.7163162, z: -10.075703}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -15547,11 +15547,11 @@ MonoBehaviour:
   isSetPosition: 0
   canSetPos: 0
   rangeX: 0
-  rangeY: 3.8
+  rangeY: 3
   rangeZ: 0
   isUp: 0
   isReadyUp: 0
-  canClimb: 0
+  canClimb: 1
   hasAnimation: 0
   isStartAnimation: 0
   animationName: 
@@ -15646,15 +15646,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5241436398085731137, guid: 9c91f482fe21fca4587ad45016537f29, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.073173285
+      value: 0.07317331
       objectReference: {fileID: 0}
     - target: {fileID: 5241436398085731137, guid: 9c91f482fe21fca4587ad45016537f29, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.000000051339445
+      value: -0.00000006519973
       objectReference: {fileID: 0}
     - target: {fileID: 5241436398085731137, guid: 9c91f482fe21fca4587ad45016537f29, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.0000000037667736
+      value: 0.0000000047837045
       objectReference: {fileID: 0}
     - target: {fileID: 5241436398085731137, guid: 9c91f482fe21fca4587ad45016537f29, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -28622,7 +28622,7 @@ MonoBehaviour:
   parent: {fileID: 1155298510176957355}
   isSetPosition: 0
   canSetPos: 0
-  rangeX: 1
+  rangeX: 1.25
   rangeY: 3.8
   rangeZ: 0
   isUp: 0
@@ -31637,7 +31637,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 4, y: 3, z: 4}
+  m_Size: {x: 2.5, y: 3, z: 2.5}
   m_Center: {x: 0, y: -0.25, z: 0}
 --- !u!114 &1982235995
 MonoBehaviour:
@@ -31661,8 +31661,8 @@ MonoBehaviour:
     CanResetPull: 0
     PullInterval: 0
   targetAnimator: {fileID: 0}
-  pushPower: 0
-  pushModifier: 0
+  pushPower: 2.5
+  pushModifier: 2
   isTrigger: 0
   hasTriggerAnim: 0
   animationTriggerName: 
@@ -31779,7 +31779,7 @@ Transform:
   m_GameObject: {fileID: 1989804008}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 2.47, y: 4.53, z: -14.56}
+  m_LocalPosition: {x: 4.280002, y: 4.53, z: -13.669999}
   m_LocalScale: {x: 0.76499, y: 1.25, z: 0.40732}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -37371,7 +37371,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 84509578121286790, guid: 00ba038d2fa8c26499d1d2c2fb9e9228, type: 3}
       propertyPath: m_Size.y
-      value: 44.2
+      value: 55.2
       objectReference: {fileID: 0}
     - target: {fileID: 84509578121286790, guid: 00ba038d2fa8c26499d1d2c2fb9e9228, type: 3}
       propertyPath: m_Size.z
@@ -37383,7 +37383,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 84509578121286790, guid: 00ba038d2fa8c26499d1d2c2fb9e9228, type: 3}
       propertyPath: m_Center.y
-      value: 12.1
+      value: 17.6
       objectReference: {fileID: 0}
     - target: {fileID: 84509578121286790, guid: 00ba038d2fa8c26499d1d2c2fb9e9228, type: 3}
       propertyPath: m_Center.z
