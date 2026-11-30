@@ -200,7 +200,7 @@ public class PushObject : InteractionObject
         playerController.push.IsInvert = isInvert;
         isReset = false;
 
-        playerController.move.MoveDirection = playerController.climb.WallDirection;
+        playerController.move.MoveDirection = playerController.push.PushDirection;
 
         if (isInvert)
         {

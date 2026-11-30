@@ -65,9 +65,9 @@ public class InputHandler : MonoBehaviour
         // Debug.DrawRay(position1 , playerController.move.MoveDirection * playerController.climb.RayRange , Color.red);
 
         //Push Ray
-        if (!climbRay.isActive)
+        if (!climbRay.IsActive && !playerPick.isInteract)
         {
-            if (!pushRay.isActive)
+            if (!pushRay.IsActive)
             {
                 pushRay.PushRayDirection = playerController.move.MoveDirection;
             }
@@ -85,7 +85,7 @@ public class InputHandler : MonoBehaviour
 
                     if (pushAction.IsPressed() && pushRay.CurrentInteractable != null)
                     {
-                        pushRay.isActive = true;
+                        pushRay.IsActive = true;
                         if(Physics.Raycast(origin.position, pushRay.PushRayDirection, out RaycastHit objectHit, pushRay.PushRayRange, pushRay.ObjectLayer))
                         {
                             Vector3 pushDirection = -objectHit.normal;
@@ -102,18 +102,21 @@ public class InputHandler : MonoBehaviour
                             {
                                 pushDirection = new Vector3(0, 0, Mathf.Sign(pushDirection.z));
                             }
-                            
-                            playerController.move.MoveDirection = pushDirection;
-                            playerController.push.PushDirection = pushDirection;
-                            pushRay.PushRayDirection = pushDirection;
+                            if (!pushRay.IsSetDirection)
+                            {
+                                playerController.move.MoveDirection = pushDirection;
+                                playerController.push.PushDirection = pushDirection;
+                            }
+                            pushRay.PushRayDirection = playerController.push.PushDirection;
 
                             transform.rotation = Quaternion.LookRotation(pushDirection);
                         }
                         pushRay.OnInteract(gameObject);
                     }
-                    else if(!pushAction.IsPressed() && pushRay.isActive)
+                    else if(!pushAction.IsPressed() && pushRay.IsActive)
                     {
-                        pushRay.isActive = false;
+                        pushRay.IsActive = false;
+                        pushRay.IsSetDirection = false;
                         pushRay.OnInteract(gameObject);
                     }
                 }
@@ -122,9 +125,10 @@ public class InputHandler : MonoBehaviour
                     Debug.DrawRay(origin.position, pushRay.PushRayDirection * pushRay.PushRayRange, Color.yellow);
                 }
             }
-            if(pushRay.HitCount < 1 && pushRay.isActive)
+            if(pushRay.HitCount < 1 && pushRay.IsActive)
             {
-                pushRay.isActive = false;
+                pushRay.IsActive = false;
+                pushRay.IsSetDirection = false;
                 if(pushRay.CurrentInteractable != null)
                 {
                     playerController.push.IsHold = false;
@@ -136,9 +140,9 @@ public class InputHandler : MonoBehaviour
         }
 
         // climb Ray
-        if (!pushRay.isActive)
+        if (!pushRay.IsActive  && !playerPick.isInteract)
         {
-            if (!climbRay.isActive)
+            if (!climbRay.IsActive)
             {
                 climbRay.ClimbRayDirection = playerController.move.MoveDirection;
             }
@@ -158,8 +162,8 @@ public class InputHandler : MonoBehaviour
                         climbRay.ClimbCount ++;
                         if(climbRay.ClimbCount == 1)
                         {
-                            climbRay.isActive = !climbRay.isActive;
-                            playerController.climb.IsHold = climbRay.isActive;
+                            climbRay.IsActive = !climbRay.IsActive;
+                            playerController.climb.IsHold = climbRay.IsActive;
 
                             if(Physics.Raycast(origin.position, climbRay.ClimbRayDirection, out RaycastHit objectHit, climbRay.ClimbRayRange, climbRay.ObjectLayer))
                             {
@@ -193,9 +197,9 @@ public class InputHandler : MonoBehaviour
                     Debug.DrawRay(origin.position, climbRay.ClimbRayDirection * climbRay.ClimbRayRange, Color.red);
                 }
             }
-            if((climbRay.HitCount < 1 && climbRay.isActive) || playerController.move.CanJump)
+            if((climbRay.HitCount < 1 && climbRay.IsActive) || playerController.move.CanJump)
             {
-                climbRay.isActive = false;
+                climbRay.IsActive = false;
                 if(climbRay.CurrentInteractable != null)
                 {
                     playerController.climb.IsHold = false;
@@ -345,7 +349,7 @@ public class InputHandler : MonoBehaviour
 
     public bool CheckAction()
     {
-        if(playerController.push.IsHold || playerController.climb.IsHold) return false;
+        if(pushRay.IsActive || climbRay.IsActive) return false;
         return true;
     }
 
