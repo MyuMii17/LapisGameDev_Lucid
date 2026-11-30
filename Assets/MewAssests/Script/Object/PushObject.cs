@@ -61,7 +61,7 @@ public class PushObject : InteractionObject
             playerController.push.IsPull = true;
             playerController.push.PullInterval = pull.PullInterval;
         }
-        else if(!isGrounded || playerController.push.PullTime >= pull.PullInterval && getInteract)
+        else if(playerController.push.PullTime >= pull.PullInterval && getInteract)
         {
             if(playerController.push.PullTime >= pull.PullInterval)
             {
@@ -89,6 +89,13 @@ public class PushObject : InteractionObject
             playerController.push.IsHold = false;
             playerController.move.CanMove = true;
             playerController.push.IsPull = false; 
+        }
+        else if (!getInteract)
+        {
+            playerController.move.MoveDirection = playerController.push.PushDirection;
+            playerController.move.CanMove = true;
+            playerController.push.IsAtLimit = false;
+            playerController.push.IsInvert = false;
         }
     }
     void FixedUpdate()
@@ -171,26 +178,6 @@ public class PushObject : InteractionObject
     }
     public override void GetInteract(GameObject interactor)
     {
-        // if(!isGrounded) return;
-
-        // player = interactor;
-        // playerController = interactor.GetComponentInChildren<PlayerController>();
-        // playerPush = interactor.GetComponentInChildren<PlayerPush>();
-        // getInteract = playerController.push.IsHold;
-
-        // playerPush.isInteract = getInteract;
-        // playerController.push.IsInvert = isInvert;
-        // isReset = false;
-
-        // if (isInvert)
-        // {
-        //     Vector3 current = playerController.push.PushDirection;
-        //     current = new Vector3(current.z, current.y, current.x);
-        //     playerController.push.PushDirection = current;
-        // }
-
-        // if(getInteract == false || pull.CanPullOnly) return;
-        // rb.mass = minMass;
         if(!isGrounded) return;
         rb.linearVelocity = Vector3.zero;
         player = interactor;
