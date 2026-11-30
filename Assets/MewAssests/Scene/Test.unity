@@ -1790,9 +1790,10 @@ GameObject:
   m_Component:
   - component: {fileID: 158807595}
   - component: {fileID: 158807596}
-  m_Layer: 10
+  - component: {fileID: 158807597}
+  m_Layer: 12
   m_Name: Interact
-  m_TagString: Ground
+  m_TagString: Interact
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1833,6 +1834,26 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 17.6, y: 8.29, z: 5.5}
   m_Center: {x: 1, y: 0, z: 5.700001}
+--- !u!114 &158807597
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 158807594}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9041fc0724bc60469957f74ff82169f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPC
+  cutscene:
+    HasCutscene: 0
+    CutsceneNumber: 0
+  getInteract: 0
+  dialogueManager: {fileID: 387744670}
+  dialogue: {fileID: 11400000, guid: c7354dbfeb5c8b34f90c4cadee7673be, type: 2}
+  repeatStartNodeId: 6
+  canTalk: 1
 --- !u!64 &164326500
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -10085,7 +10106,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &856569446
 RectTransform:
   m_ObjectHideFlags: 0

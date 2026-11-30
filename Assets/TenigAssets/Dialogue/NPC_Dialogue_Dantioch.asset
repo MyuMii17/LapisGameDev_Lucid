@@ -58,9 +58,13 @@ MonoBehaviour:
     nextNodeId: 
   - nodeId: 6
     speakerName: P1
-    dialogueText: What happened? Why is your leg hurt?
-    choices: []
-    nextNodeId: 7
+    dialogueText: Fine, I'll help you find it.
+    choices:
+    - choiceText: What happened? Why is your leg hurt?
+      nextNodeId: 7
+      updateRepeatNode: 1
+      repeatNodeId: 6
+    nextNodeId: 
   - nodeId: 7
     speakerName: ???
     dialogueText: 'I tried to get out of this room,
@@ -81,15 +85,19 @@ MonoBehaviour:
     nextNodeId: 
   - nodeId: 9
     speakerName: ???
-    dialogueText: ....No?
-    choices: []
-    nextNodeId: 10
+    dialogueText: N..No?
+    choices:
+    - choiceText: Hmm....
+      nextNodeId: 10
+      updateRepeatNode: 0
+      repeatNodeId: 
+    nextNodeId: 
   - nodeId: 10
     speakerName: ???
-    dialogueText: Before I fell down I saw something up there, you might want to check it out.
+    dialogueText: Listen, before I fell down I saw something up there, you might want to check it out.
     choices: []
     nextNodeId: 11
-  - nodeId: 12
+  - nodeId: 11
     speakerName: P1
     dialogueText: Sure.
     choices: []
