@@ -90,9 +90,10 @@ public class PushObject : InteractionObject
             playerController.move.CanMove = true;
             playerController.push.IsPull = false; 
         }
-        else if (!getInteract)
+        else if (!getInteract && !isReset)
         {
-            playerController.move.MoveDirection = playerController.push.PushDirection;
+            isReset = true;
+            
             playerController.move.CanMove = true;
             playerController.push.IsAtLimit = false;
             playerController.push.IsInvert = false;
