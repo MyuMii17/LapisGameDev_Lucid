@@ -187,7 +187,6 @@ public class PlayerController : Controller
             if(push.PushDirection.x == 1 || push.PushDirection.x == -1)
             {
                 move.MoveDirection.z = 0;
-                move.MoveDirection.x = Mathf.Sign(move.MoveDirection.x);
                 if (push.IsPull)
                 {
                     if (move.MoveDirection.x != push.PushDirection.x && move.MoveDirection.x != 0)
@@ -217,7 +216,6 @@ public class PlayerController : Controller
             else if (push.PushDirection.z == 1 || push.PushDirection.z == -1)
             {
                 move.MoveDirection.x = 0;
-                move.MoveDirection.z = Mathf.Sign(move.MoveDirection.z);
                 if (push.IsPull)
                 {
                     if (move.MoveDirection.z != push.PushDirection.z && move.MoveDirection.z != 0)

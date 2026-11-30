@@ -37,10 +37,11 @@ public class CameraComponent
 public class PushRay
 {
     public IInteractable CurrentInteractable;
+    public bool IsSetDirection;
     public int HitCount;
     public int PushCount;
     public int PushLayer;
-    public bool isActive;
+    public bool IsActive;
     public int ObjectLayer;
     public float PushRayRange;
     public Vector3 PushRayDirection;
@@ -64,7 +65,7 @@ public class ClimbRay
     public int HitCount;
     public int ClimbCount;
     public int ClimbLayer;
-    public bool isActive;
+    public bool IsActive;
     public int ObjectLayer;
     public float ClimbRayRange;
     public Vector3 ClimbRayDirection;
