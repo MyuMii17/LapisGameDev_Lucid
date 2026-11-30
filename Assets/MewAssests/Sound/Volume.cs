@@ -9,10 +9,7 @@ public class Volume : MonoBehaviour
     void Awake()
     {
         audioSlider.onValueChanged.AddListener(VolumeChange);
-        foreach(AudioSource audioSource in audioSources)
-        {
-            audioSource.volume = 0.1f;
-        }
+        VolumeChange(0.005f);
     }
 
     public void VolumeChange(float amount)

@@ -61,7 +61,6 @@ public class NPC : InteractionObject
         if (started)
         {
             hasTalkedBefore = true;
-
             if (string.IsNullOrEmpty(currentRepeatNodeId))
                 currentRepeatNodeId = repeatStartNodeId;
         }

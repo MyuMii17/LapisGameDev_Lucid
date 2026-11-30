@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class DialogueManager : MonoBehaviour
 {
+    [SerializeField]public AudioSource audioSource;
+
     [Header("References")]
     [SerializeField] private DialogueUI dialogueUI;
 
@@ -51,7 +53,6 @@ public class DialogueManager : MonoBehaviour
 
         currentDialogue = dialogue;
         currentNode = rootNode;
-
         IsDialogueActive = true;
 
         ShowCurrentNode();
@@ -67,7 +68,11 @@ public class DialogueManager : MonoBehaviour
             EndDialogue();
             return;
         }
-
+        if(currentNode.clip != null)
+        {
+            audioSource.generator = currentNode.clip;
+            audioSource.Play();
+        }
         dialogueUI.ShowNode(
             currentNode,
             SelectChoice,
@@ -136,7 +141,10 @@ public class DialogueManager : MonoBehaviour
             return;
 
         IsDialogueActive = false;
-
+        if(currentNode.clip != null)
+        {
+            audioSource.Stop();
+        }
         currentDialogue = null;
         currentNode = null;
 

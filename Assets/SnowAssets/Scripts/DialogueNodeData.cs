@@ -4,6 +4,7 @@ using UnityEngine;
 [System.Serializable]
 public class DialogueNodeData
 {
+    public AudioClip clip;
     [Tooltip("Unique identifier for this node.")]
     public string nodeId;
 
