@@ -13,7 +13,6 @@ public abstract class InteractionObject : MonoBehaviour, IInteractable
     protected virtual void Start()
     {
         uIManager = UiManager.GetInstance();
-        inventoryManager = InventoryManager.GetInstance();
         playerController = PlayerController.GetInstance();
         cutsceneManager = CutsceneManager.GetInstance();
 

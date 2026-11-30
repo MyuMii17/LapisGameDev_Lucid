@@ -53,7 +53,7 @@ public class PushObject : InteractionObject
 
     void Update()
     {
-        if(!canPush || !pull.CanPullOnly || pull.IsEndPull) return;
+        if(!canPush || !pull.CanPullOnly || pull.IsEndPull || playerController == null) return;
 
         if(getInteract && isGrounded && pull.CanPullOnly && playerController.push.PullTime < pull.PullInterval)
         {
@@ -101,7 +101,7 @@ public class PushObject : InteractionObject
     }
     void FixedUpdate()
     {
-        if(!canPush || pull.CanPullOnly) return;
+        if(!canPush || pull.CanPullOnly || playerController == null) return;
 
         if(getInteract && isGrounded)
         {
