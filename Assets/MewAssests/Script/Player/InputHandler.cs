@@ -207,12 +207,6 @@ public class InputHandler : MonoBehaviour
             }
         }
 
-
-        if (playerController.push.IsPull)
-        {
-            WalkTimeWhilePull();
-        }
-
         if (moveAction.IsPressed())
         {
             playerController.Move();
@@ -223,6 +217,11 @@ public class InputHandler : MonoBehaviour
         {
             playerController.move.IsWalking = false;
             playerController.move.IsRunning = false;
+        }
+
+        if (playerController.push.IsPull)
+        {
+            WalkTimeWhilePull();
         }
 
         if (jumpAction.triggered && playerController.move.IsGrounded && !playerController.push.IsHold)
@@ -352,12 +351,11 @@ public class InputHandler : MonoBehaviour
 
     public void WalkTimeWhilePull()
     {
-        if(playerController.move.MoveDirection != playerController.push.PushDirection && playerController.move.IsWalking)
+        if(playerController.move.MoveDirection == -playerController.push.PushDirection && playerController.move.IsWalking)
         {
             playerController.push.PullTime += Time.deltaTime;
-            return;
         }
-        else if(!playerController.move.IsWalking || playerController.move.MoveDirection == playerController.push.PushDirection || playerController.push.PullTime < playerController.push.PullInterval)
+        else if(!playerController.move.IsWalking || playerController.move.MoveDirection != -playerController.push.PushDirection || playerController.push.PullTime < playerController.push.PullInterval)
         {
             playerController.push.PullTime = 0f;
         }

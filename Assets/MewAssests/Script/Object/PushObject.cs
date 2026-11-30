@@ -93,10 +93,10 @@ public class PushObject : InteractionObject
         else if (!getInteract && !isReset)
         {
             isReset = true;
-            
+
+            playerController.push.IsHold = false;
             playerController.move.CanMove = true;
-            playerController.push.IsAtLimit = false;
-            playerController.push.IsInvert = false;
+            playerController.push.IsPull = false; 
         }
     }
     void FixedUpdate()

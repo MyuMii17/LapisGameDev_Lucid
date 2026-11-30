@@ -189,7 +189,7 @@ public class PlayerController : Controller
                 move.MoveDirection.z = 0;
                 if (push.IsPull)
                 {
-                    if (move.MoveDirection.x != push.PushDirection.x && move.MoveDirection.x != 0)
+                    if (move.MoveDirection.x == -push.PushDirection.x && move.MoveDirection.x != 0)
                     {
                         move.IsWalking = true;
                     }
@@ -218,7 +218,7 @@ public class PlayerController : Controller
                 move.MoveDirection.x = 0;
                 if (push.IsPull)
                 {
-                    if (move.MoveDirection.z != push.PushDirection.z && move.MoveDirection.z != 0)
+                    if (move.MoveDirection.z == -push.PushDirection.z && move.MoveDirection.z != 0)
                     {
                         move.IsWalking = true;
                     }
