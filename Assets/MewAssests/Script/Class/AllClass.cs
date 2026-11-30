@@ -4,7 +4,14 @@ using JetBrains.Annotations;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.TextCore;
-
+[Serializable]
+public enum ObjectType{
+    Interact,
+    Push,
+    pull,
+    Particle,
+    Animation    
+}
 [Serializable]
 public class CameraPosition
 {
@@ -25,6 +32,7 @@ public class CameraComponent
     public ClampCameraRotation ClampRotation;
     public CinemachineBasicMultiChannelPerlin CameraNoise;
 }
+
 [Serializable]
 public class PushRay
 {
@@ -186,4 +194,23 @@ public class CutsceneSetting
 {
     public bool HasCutscene;
     public int CutsceneNumber;
+}
+
+[Serializable]
+public class CheckPointObject
+{
+    public GameObject _Object;
+    public Transform StartPoition;
+    public bool isResetPosition;
+    public bool isResetPush;
+
+    public void GetStartPosition()
+    {
+        StartPoition.position = _Object.transform.position;
+    }
+    public void ResetPushObject()
+    {
+        PushObject pushObject = _Object.GetComponentInChildren<PushObject>();
+        pushObject.pull.IsEndPull = false;
+    }
 }

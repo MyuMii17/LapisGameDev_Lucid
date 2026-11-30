@@ -61,7 +61,7 @@ public class PushObject : InteractionObject
             playerController.push.IsPull = true;
             playerController.push.PullInterval = pull.PullInterval;
         }
-        else if((!isGrounded || !getInteract || playerController.push.PullTime >= pull.PullInterval) && !isReset)
+        else if(!isGrounded || playerController.push.PullTime >= pull.PullInterval && getInteract)
         {
             if(playerController.push.PullTime >= pull.PullInterval)
             {
@@ -69,16 +69,8 @@ public class PushObject : InteractionObject
                 //runAnimation
                 if (hasTriggerAnim)
                 {
-                    if (isTrigger)
-                    {
-                        animator.SetTrigger(animationTriggerName);
-                        if(targetAnimator != null) targetAnimator.SetTrigger(animationTriggerName);
-                    }
-                    else
-                    {
-                        animator.SetBool(animationTriggerName, true);
-                        if(targetAnimator != null) targetAnimator.SetBool(animationTriggerName, true);
-                    }
+                    animator.SetTrigger(animationTriggerName);
+                    if(targetAnimator != null) targetAnimator.SetTrigger(animationTriggerName);
                 }
                 if(cutscene.HasCutscene)
                 {
@@ -97,9 +89,6 @@ public class PushObject : InteractionObject
             playerController.push.IsHold = false;
             playerController.move.CanMove = true;
             playerController.push.IsPull = false; 
-
-            isReset = true;
-
         }
     }
     void FixedUpdate()

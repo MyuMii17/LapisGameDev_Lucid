@@ -23,9 +23,7 @@ public class GameManager : MonoBehaviour
     public GameObject checkpointButton;
     public bool isShowButton;
     public GameObject fog;
-    private ParticleSystem fogParticle;
-    public CameraCheckpoint cameraCheckpoint;
-    public PlayableDirector fogScene;
+    public CheckpointController checkpointController;
     public PlayableDirector fade;
     public PlayableDirector fadeIn;
     public List<Animator> animators = new List<Animator>();
@@ -40,8 +38,6 @@ public class GameManager : MonoBehaviour
         if(Instance == null) Instance = this;
         else Destroy(gameObject);
         //if(Instance != null) DontDestroyOnLoad(gameObject);
-
-        if(fogParticle != null)fogParticle = fog.GetComponent<ParticleSystem>();
     }
     void Update()
     {
@@ -55,7 +51,7 @@ public class GameManager : MonoBehaviour
             mainCam.SetActive(true);
         }
 
-        if(cameraCheckpoint != null && !isShowButton)
+        if(checkpointController != null && !isShowButton)
         {
             isShowButton = true;
             checkpointButton.SetActive(true);
@@ -106,17 +102,8 @@ public class GameManager : MonoBehaviour
 
         yield return new WaitForSeconds(1.5f);
         
-        fog.SetActive(false);
-        fogScene.Stop();
-        fogParticle.Pause();
-        fogParticle.Clear();
-
-        foreach(Animator animator in animators)
-        {
-            animator.SetBool(animationTriggerName, false);
-        }
+        checkpointController.OnReset();
         
-        cameraCheckpoint.player.transform.position = cameraCheckpoint.playerPosition;
         isGameOver = false;
         checkpointCoroutine = null;
         isOnCheckpoint = false;
