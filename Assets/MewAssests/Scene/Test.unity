@@ -4879,7 +4879,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f19dcb76c40ea824c893128a56222f04, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueManager
-  dialogueUI: {fileID: 0}
+  dialogueUI: {fileID: 243190568}
 --- !u!1 &389678552
 GameObject:
   m_ObjectHideFlags: 0
