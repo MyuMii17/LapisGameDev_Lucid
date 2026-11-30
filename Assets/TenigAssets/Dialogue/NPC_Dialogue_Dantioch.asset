@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fe6694847a8de342b4b3ecd63aee0b1, type: 3}
+  m_Name: NPC_Dialogue_Dantioch
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueAsset
+  rootNodeId: 0
+  nodes:
+  - nodeId: 0
+    speakerName: ???
+    dialogueText: Urg....
+    choices: []
+    nextNodeId: 1
+  - nodeId: 1
+    speakerName: Nine
+    dialogueText: Huh? Anyone there?
+    choices: []
+    nextNodeId: 2
+  - nodeId: 2
+    speakerName: Nine
+    dialogueText: Are you alright?
+    choices: []
+    nextNodeId: 3
+  - nodeId: 3
+    speakerName: ???
+    dialogueText: 'Thank God! Someone came! '
+    choices:
+    - choiceText: Do you need help?
+      nextNodeId: 4
+      updateRepeatNode: 0
+      repeatNodeId: 
+    - choiceText: '*Ignore*'
+      nextNodeId: 5
+      updateRepeatNode: 1
+      repeatNodeId: 3
+    nextNodeId: 
+  - nodeId: 4
+    speakerName: ???
+    dialogueText: Yes please! I lost my Topaz please help me find it!, I would help you... but my legs is broken. Ahhgg...
+    choices:
+    - choiceText: Fine, I'll help you find it.
+      nextNodeId: 6
+      updateRepeatNode: 0
+      repeatNodeId: 
+    nextNodeId: 
+  - nodeId: 5
+    speakerName: ???
+    dialogueText: ...
+    choices: []
+    nextNodeId: 
+  - nodeId: 6
+    speakerName: P1
+    dialogueText: What happened? Why is your leg hurt?
+    choices: []
+    nextNodeId: 7
+  - nodeId: 7
+    speakerName: ???
+    dialogueText: 'I tried to get out of this room,
+
+      but I fell from a very high place.
+
+      Now I can''t move.'
+    choices: []
+    nextNodeId: 8
+  - nodeId: 8
+    speakerName: P1
+    dialogueText: So, what were you doing up there in such a high place?
+    choices:
+    - choiceText: Enjoying the view?
+      nextNodeId: 9
+      updateRepeatNode: 1
+      repeatNodeId: 8
+    nextNodeId: 
+  - nodeId: 9
+    speakerName: ???
+    dialogueText: ....No?
+    choices: []
+    nextNodeId: 10
+  - nodeId: 10
+    speakerName: ???
+    dialogueText: Before I fell down I saw something up there, you might want to check it out.
+    choices: []
+    nextNodeId: 11
+  - nodeId: 12
+    speakerName: P1
+    dialogueText: Sure.
+    choices: []
+    nextNodeId: 
