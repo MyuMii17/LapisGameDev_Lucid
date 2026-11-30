@@ -102,12 +102,9 @@ public class InputHandler : MonoBehaviour
                             {
                                 pushDirection = new Vector3(0, 0, Mathf.Sign(pushDirection.z));
                             }
-                            if (!pushRay.IsSetDirection)
-                            {
-                                playerController.move.MoveDirection = pushDirection;
-                                playerController.push.PushDirection = pushDirection;
-                            }
-                            pushRay.PushRayDirection = playerController.push.PushDirection;
+                            playerController.move.MoveDirection = pushDirection;
+                            playerController.push.PushDirection = pushDirection;
+                            pushRay.PushRayDirection = pushDirection;
 
                             transform.rotation = Quaternion.LookRotation(pushDirection);
                         }
