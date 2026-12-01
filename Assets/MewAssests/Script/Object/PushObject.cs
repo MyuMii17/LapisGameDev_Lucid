@@ -141,7 +141,7 @@ public class PushObject : InteractionObject
                     sound.sources[0].Stop();
                 }
             }
-            if (hasClimb)
+            if (hasClimb && climbObject != null)
             {
                 if(transform.position != startTranform)
                 {
