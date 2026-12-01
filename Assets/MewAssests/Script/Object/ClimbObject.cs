@@ -85,6 +85,12 @@ public class ClimbObject : InteractionObject
         player = interactor;
         playerController = interactor.GetComponentInChildren<PlayerController>();
         playerRb = interactor.GetComponent<Rigidbody>();
+
+        if (!canClimb)
+        {
+            playerController.climb.IsHold = false;
+            return;
+        }
         
         getInteract = playerController.climb.IsHold;
         playerRb.useGravity = !getInteract;
