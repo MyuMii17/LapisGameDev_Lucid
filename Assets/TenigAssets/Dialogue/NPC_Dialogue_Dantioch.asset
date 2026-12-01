@@ -75,11 +75,7 @@ MonoBehaviour:
   - clip: {fileID: 8300000, guid: 9d0429d4a9511824cba44d9640b879a5, type: 3}
     nodeId: 7
     speakerName: ???
-    dialogueText: 'I tried to get out of this room,
-
-      but I fell from a very high place.
-
-      Now I can''t move.'
+    dialogueText: I fell from the top shelfs.
     choices: []
     nextNodeId: 8
   - clip: {fileID: 8300000, guid: f2d4f4ae598f4464291f9f54654dddf0, type: 3}
